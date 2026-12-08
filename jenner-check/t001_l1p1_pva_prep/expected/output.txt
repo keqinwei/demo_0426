@@ -1,0 +1,115 @@
+                                                   The Jenner System               17:05 Tuesday, December 8, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        PMLR.PVA               Observations          10
+                          Member Type          DATA                   Variables             17
+                          Engine               PARQUET                Indexes               0
+                          Created              12/08/2026 17:05:24    Deleted Observations  0
+                          Last Modified        12/08/2026 17:05:24    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                           Filename           ././pva.parquet
+                                           Release Created    1.5.137
+                                           Host Created       LINUX
+                                           Inode Number       15556641
+                                           Access Permission  rw-r--r--
+                                           File Size (bytes)  11122
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable               Type    Len
+
+                                         5    DONOR_AGE              Num       8
+                                         8    home01                 Num       8
+                                         2    HOME_OWNER             Char      1
+                                         9    nses1                  Num       8
+                                        10    nses3                  Num       8
+                                        11    nses4                  Num       8
+                                        12    nses_                  Num       8
+                                        13    nurbr                  Num       8
+                                        15    nurbs                  Num       8
+                                        16    nurbt                  Num       8
+                                        14    nurbu                  Num       8
+                                        17    nurb_                  Num       8
+                                         1    RECENCY_STATUS_96NK    Char      1
+                                         3    SES                    Char      1
+                                         7    STATUS_ES              Num       8
+                                         6    STATUS_FL              Num       8
+                                         4    URBANICITY             Char      1
+
+                                                   The Jenner System               17:05 Tuesday, December 8, 2026     2
+
+                                                  The MEANS Procedure
+
+                          Variable             Mean    N Miss         Maximum         Minimum
+                          -------------------------------------------------------------------
+                          DONOR_AGE      47.1000000         0      70.0000000      29.0000000
+                          STATUS_FL       0.4000000         0       1.0000000       0.0000000
+                          STATUS_ES       0.3000000         0       1.0000000       0.0000000
+                          home01          0.6000000         0       1.0000000       0.0000000
+                          nses1           0.2000000         0       1.0000000       0.0000000
+                          nses3           0.2000000         0       1.0000000       0.0000000
+                          nses4           0.2000000         0       1.0000000       0.0000000
+                          nses_           0.2000000         0       1.0000000       0.0000000
+                          nurbr           0.2000000         0       1.0000000       0.0000000
+                          nurbu           0.3000000         0       1.0000000       0.0000000
+                          nurbs           0.2000000         0       1.0000000       0.0000000
+                          nurbt           0.2000000         0       1.0000000       0.0000000
+                          nurb_           0.1000000         0       1.0000000       0.0000000
+                          -------------------------------------------------------------------
+
+                                                   The Jenner System               17:05 Tuesday, December 8, 2026     3
+
+                                                   The FREQ Procedure
+
+Number of Variable Levels
+
+Variable                 Levels
+--------------------------------
+RECENCY_STATUS_96NK           6
+HOME_OWNER                    2
+SES                           5
+URBANICITY                    5
+
+
+                                                                        Cumulative    Cumulative
+                        RECENCY_STATUS_96NK    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                        A                             2       20.00             2        20.00
+                        E                             2       20.00             4        40.00
+                        F                             2       20.00             6        60.00
+                        L                             2       20.00             8        80.00
+                        N                             1       10.00             9        90.00
+                        S                             1       10.00            10       100.00
+
+                                                                   Cumulative    Cumulative
+                            HOME_OWNER    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            H                    6       60.00             6        60.00
+                            U                    4       40.00            10       100.00
+
+                                                                Cumulative    Cumulative
+                                SES    Frequency     Percent     Frequency      Percent
+                                --------------------------------------------------------
+                                1             2       20.00             2        20.00
+                                2             2       20.00             4        40.00
+                                3             2       20.00             6        60.00
+                                4             2       20.00             8        80.00
+                                ?             2       20.00            10       100.00
+
+                                                                   Cumulative    Cumulative
+                            URBANICITY    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            ?                    1       10.00             1        10.00
+                            R                    2       20.00             3        30.00
+                            S                    2       20.00             5        50.00
+                            T                    2       20.00             7        70.00
+                            U                    3       30.00            10       100.00

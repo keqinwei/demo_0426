@@ -1,0 +1,81 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname pmlr ".";
+NOTE: Library PMLR assigned path=..
+4          /* small stand-in for pmlr.pva_raw_data with the columns l1p1_s.sas reads */
+5          data pmlr.pva_raw_data;
+6             length RECENCY_STATUS_96NK $1 HOME_OWNER $1 SES $1 URBANICITY $1;
+7             input control_number MONTHS_SINCE_LAST_PROM_RESP FILE_AVG_GIFT FILE_CARD_GIFT
+8                   RECENCY_STATUS_96NK $ HOME_OWNER $ SES $ URBANICITY $ DONOR_AGE;
+9             datalines;
+20         ;
+21         run;
+NOTE: DATA PMLR.PVA_RAW_DATA
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set PMLR.PVA_RAW_DATA has 10 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22
+23         /* Solution for l1p1 */
+24         /*change 1 blahblah*/
+25         /*change 2 XXX*/
+26         /* step 1 */
+27
+28         data pmlr.pva(drop=control_number
+29                            MONTHS_SINCE_LAST_PROM_RESP
+30                            FILE_AVG_GIFT
+31                            FILE_CARD_GIFT);
+32            set pmlr.pva_raw_data;
+33            STATUS_FL=RECENCY_STATUS_96NK in("F","L");
+34            STATUS_ES=RECENCY_STATUS_96NK in("E","S");
+35            home01=(HOME_OWNER="H");
+36            nses1=(SES="1");
+37            nses3=(SES="3");
+38            nses4=(SES="4");
+39            nses_=(SES="?");
+40            nurbr=(URBANICITY="R");
+41            nurbu=(URBANICITY="U");
+42            nurbs=(URBANICITY="S");
+43            nurbt=(URBANICITY="T");
+44            nurb_=(URBANICITY="?");
+45         run;
+NOTE: DATA PMLR.PVA
+
+
+NOTE: There were 10 observations read from the data set PMLR.PVA_RAW_DATA.
+NOTE: The data set PMLR.PVA has 10 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46
+47         /*  step 2 */
+48
+49         proc contents data=pmlr.pva;
+50         run;
+NOTE: PROC CONTENTS data=PMLR.PVA
+
+51
+52
+53         /* step 3 */
+54
+55         proc means data=pmlr.pva mean nmiss max min;
+56            var _numeric_;
+57         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+58
+59         /* step 4 */
+60
+61         proc freq data=pmlr.pva nlevels;
+62            tables _character_;
+63         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+64
+65
+66
+67
